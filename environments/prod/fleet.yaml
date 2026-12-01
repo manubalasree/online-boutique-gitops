@@ -1,0 +1,5 @@
+namespace: boutique-prod
+kustomize:
+  dir: .
+helm:
+  releaseName: boutique-prod
