@@ -1,0 +1,13 @@
+apiVersion: fleet.cattle.io/v1alpha1
+kind: GitRepo
+metadata:
+  name: boutique-dev
+  namespace: fleet-default
+spec:
+  repo: https://github.com/manubalasree/online-boutique-gitops.git
+  branch: main
+  paths:
+    - environments/dev
+  targets:
+    - name: dev
+      clusterName: "c-89m47"

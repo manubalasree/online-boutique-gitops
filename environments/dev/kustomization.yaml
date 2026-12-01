@@ -3,4 +3,11 @@ kind: Kustomization
 resources:
   - online-boutique.yaml
 images:
-  - name: 
+  - name: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend
+---
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - online-boutique.yaml
+images:
+  - name: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend
