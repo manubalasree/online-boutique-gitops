@@ -3,4 +3,17 @@ kind: Kustomization
 resources:
   - online-boutique.yaml
 images:
-  - name: 
+  - name: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend
+    newName: ghcr.io/manubalasree/boutique-frontend
+    digest: sha256:53088657fdea3ea2dce62d4f06c90a4242320fc5e11841085d1190e7f1a29e95
+patches:
+  - patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: frontend
+      spec:
+        template:
+          spec:
+            imagePullSecrets:
+              - name: ghcr-pull
